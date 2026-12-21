@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="toast" role="status"></div>
   <header>
     <div class="wrap bar">
       <span class="brand">Clermont Internists Associates Inc.</span>
@@ -67,11 +68,11 @@
             <button type="button" aria-pressed="false" data-panel="chronic">Chronic care</button>
             <button type="button" aria-pressed="false" data-panel="labs">Diagnostics and labs</button>
           </div>
-          <p class="panel" id="preventative">Annual physical examinations, blood pressure monitoring, cholesterol evaluations, immunizations, and cancer risk screening recommendations tailored to your health profile.</p>
+          <div class="panel" id="preventative"><h3>Preventative health</h3><p>Annual physical examinations, blood pressure monitoring, cholesterol evaluations, immunizations, and cancer risk screening recommendations tailored to your health profile.</p></div>
           <!-- TEMPORARY wording: replace with the real Chronic Care text -->
-          <p class="panel" id="chronic" hidden>Tailored care programs for hypertension, diabetes, cholesterol, arthritis, and cardiovascular health maintenance.</p>
+          <div class="panel" id="chronic" hidden><h3>Chronic care</h3><p>Tailored care programs for hypertension, diabetes, cholesterol, arthritis, and cardiovascular health maintenance.</p></div>
           <!-- TEMPORARY wording: replace with the real Diagnostics & Labs text -->
-          <p class="panel" id="labs" hidden>Coordination of routine lab work, physicals, and age-specific risk assessments.</p>
+          <div class="panel" id="labs" hidden><h3>Diagnostics and labs</h3><p>Coordination of routine lab work, physicals, and age-specific risk assessments.</p></div>
         </div>
       </div>
     </section>
