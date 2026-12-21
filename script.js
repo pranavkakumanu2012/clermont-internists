@@ -9,13 +9,36 @@ tabs.forEach((tab) => {
   });
 });
 
-// Copy address
-const copyButton = document.getElementById("copy");
-copyButton.addEventListener("click", async () => {
+// Copy address, with a message at the top of the screen
+const address = "2055 Hospital Dr, Suite 300, Batavia, OH 45103";
+const toast = document.getElementById("toast");
+let timer;
+
+function showToast(message) {
+  clearTimeout(timer);
+  toast.textContent = message;
+  toast.classList.add("show");
+  timer = setTimeout(() => toast.classList.remove("show"), 4000);
+}
+
+// Backup for browsers that block the newer clipboard method
+function oldCopy(text) {
+  const box = document.createElement("textarea");
+  box.value = text;
+  document.body.appendChild(box);
+  box.select();
+  const worked = document.execCommand("copy");
+  box.remove();
+  return worked;
+}
+
+document.getElementById("copy").addEventListener("click", async () => {
+  let copied = false;
   try {
-    await navigator.clipboard.writeText("2055 Hospital Dr, Suite 300, Batavia, OH 45103");
-    copyButton.textContent = "Address copied";
+    await navigator.clipboard.writeText(address);
+    copied = true;
   } catch {
-    copyButton.textContent = "Select the address above to copy";
+    copied = oldCopy(address);
   }
+  showToast(copied ? "Copied to clipboard" : "Couldn't copy. Please select the address by hand.");
 });
