@@ -1,105 +1,21 @@
-document.addEventListener('DOMContentLoaded', function () {
-  // Set dynamic copyright year
-  var yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-
-  // Mobile Navigation Drawer Toggle
-  var menuToggle = document.getElementById('menuToggle');
-  var navMenu = document.getElementById('navMenu');
-
-  if (menuToggle && navMenu) {
-    menuToggle.addEventListener('click', function () {
-      navMenu.classList.toggle('active');
-    });
-
-    document.querySelectorAll('.nav-link').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navMenu.classList.remove('active');
-      });
-    });
-  }
-
-  // Interactive Specialties Tabs
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
-
-  tabBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var target = btn.getAttribute('data-tab');
-
-      tabBtns.forEach(function (b) { b.classList.remove('active'); });
-      tabPanels.forEach(function (p) { p.classList.remove('active'); });
-
-      btn.classList.add('active');
-      var activePanel = document.getElementById('tab-' + target);
-      if (activePanel) {
-        activePanel.classList.add('active');
-      }
+// Service tabs
+const tabs = document.querySelectorAll(".tabs button");
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    tabs.forEach((other) => other.setAttribute("aria-pressed", String(other === tab)));
+    document.querySelectorAll(".panel").forEach((panel) => {
+      panel.hidden = panel.id !== tab.dataset.panel;
     });
   });
+});
 
-  // One-Click Address Copy
-  var copyAddrBtn = document.getElementById('copyAddrBtn');
-  if (copyAddrBtn) {
-    copyAddrBtn.addEventListener('click', function () {
-      var fullAddress = "2055 Hospital Dr, Suite 300, Batavia, OH 45103";
-      navigator.clipboard.writeText(fullAddress).then(function () {
-        var origText = copyAddrBtn.innerHTML;
-        copyAddrBtn.innerHTML = '<i class="fa-solid fa-check"></i> Address Copied!';
-        setTimeout(function () {
-          copyAddrBtn.innerHTML = origText;
-        }, 2500);
-      });
-    });
-  }
-
-  // Doctor Profiles Modal Data
-  var doctorProfiles = {
-    kakumanu: {
-      name: "Dr. Anil Kakumanu, M.D.",
-      spec: "Board Certified in Internal Medicine",
-      bio: "Dr. Kakumanu brings extensive clinical experience in adult primary care, diagnostic evaluations, chronic condition oversight (diabetes, hypertension), and ongoing preventative healthcare."
-    },
-    vaidyanathan: {
-      name: "Dr. Chandrasekar Vaidyanathan, M.D.",
-      spec: "Board Certified in Internal Medicine",
-      bio: "Dr. Vaidyanathan provides expert internal medicine care with an emphasis on preventative health assessments, cardiovascular monitoring, routine checkups, and individual health planning."
-    },
-    hariharan: {
-      name: "Dr. Parameswaran Hariharan, M.D.",
-      spec: "Board Certified in Internal Medicine",
-      bio: "Dr. Hariharan focuses on comprehensive adult health maintenance, metabolic disease management, long-term condition monitoring, and coordinating complete patient care plans."
-    }
-  };
-
-  var docModal = document.getElementById('docModal');
-  var modalBody = document.getElementById('modalBody');
-  var modalClose = document.getElementById('modalClose');
-
-  document.querySelectorAll('.doc-card').forEach(function (card) {
-    card.addEventListener('click', function () {
-      var key = card.getAttribute('data-doc');
-      var doc = doctorProfiles[key];
-      if (doc && docModal && modalBody) {
-        modalBody.innerHTML = '<h2 style="color:#0f172a; margin-bottom:6px;">' + doc.name + '</h2><p class="doc-spec" style="margin-bottom:14px;">' + doc.spec + '</p><p style="color:#475569; font-size:15px; line-height:1.6;">' + doc.bio + '</p>';
-        docModal.classList.add('active');
-      }
-    });
-  });
-
-  if (modalClose) {
-    modalClose.addEventListener('click', function () {
-      docModal.classList.remove('active');
-    });
-  }
-
-  if (docModal) {
-    docModal.addEventListener('click', function (e) {
-      if (e.target === docModal) {
-        docModal.classList.remove('active');
-      }
-    });
+// Copy address
+const copyButton = document.getElementById("copy");
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("2055 Hospital Dr, Suite 300, Batavia, OH 45103");
+    copyButton.textContent = "Address copied";
+  } catch {
+    copyButton.textContent = "Select the address above to copy";
   }
 });
