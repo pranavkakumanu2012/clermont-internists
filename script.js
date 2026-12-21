@@ -40,5 +40,5 @@ document.getElementById("copy").addEventListener("click", async () => {
   } catch {
     copied = oldCopy(address);
   }
-  showToast(copied ? "Copied to clipboard" : "Couldn't copy. Please select the address by hand.");
+  showToast(copied ? "Copied to clipboard" : "Failed to copy");
 });
