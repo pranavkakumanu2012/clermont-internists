@@ -38,3 +38,6 @@ footer { border-top: 1px solid var(--rule); font-size: 15px; }
   html { scroll-behavior: auto; }
   a, button { transition: none; }
 }
+#toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10; width: max-content; max-width: 90vw; padding: 12px 24px; background: var(--navy); color: #fff; border: 1px solid #fff; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+#toast.show { opacity: 1; visibility: visible; }
+.panel h3 { margin-top: 24px; font-size: 28px; }
