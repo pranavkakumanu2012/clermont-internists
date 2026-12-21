@@ -1,4 +1,4 @@
-// Service tabs
+// the service tabs
 const tabs = document.querySelectorAll(".tabs button");
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -9,11 +9,11 @@ tabs.forEach((tab) => {
   });
 });
 
-// Copy address, with a message at the top of the screen
+// coopy address, with a message at the top of the screen
 const address = "2055 Hospital Dr, Suite 300, Batavia, OH 45103";
 const toast = document.getElementById("toast");
 let timer;
-
+//setting timer for 4 sec then removing
 function showToast(message) {
   clearTimeout(timer);
   toast.textContent = message;
@@ -21,7 +21,7 @@ function showToast(message) {
   timer = setTimeout(() => toast.classList.remove("show"), 4000);
 }
 
-// Backup for browsers that block the newer clipboard method
+// backup for browsers that block the newer clipboard method also for mobile
 function oldCopy(text) {
   const box = document.createElement("textarea");
   box.value = text;
@@ -31,7 +31,7 @@ function oldCopy(text) {
   box.remove();
   return worked;
 }
-
+//this is the copied clipdboard also refering to lines 13-21
 document.getElementById("copy").addEventListener("click", async () => {
   let copied = false;
   try {
