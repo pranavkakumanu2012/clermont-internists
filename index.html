@@ -1,101 +1,44 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clermont Internists Associates Inc. | Batavia, OH</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Source+Sans+3:wght@400;600&display=swap">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div id="toast" role="status"></div>
-  <header>
-    <div class="wrap bar">
-      <span class="brand">Clermont Internists Associates Inc.</span>
-      <nav>
-        <a href="#about">About us</a>
-        <a href="#physicians">Physicians</a>
-        <a href="#specialties">Specialties</a>
-        <a href="#contact" class="button outline">Contact office</a>
-      </nav>
-    </div>
-  </header>
+// Service tabs
+const tabs = document.querySelectorAll(".tabs button");
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    tabs.forEach((other) => other.setAttribute("aria-pressed", String(other === tab)));
+    document.querySelectorAll(".panel").forEach((panel) => {
+      panel.hidden = panel.id !== tab.dataset.panel;
+    });
+  });
+});
 
-  <main>
-    <div class="wrap hero">
-      <div>
-        <h1>Advanced adult medicine, personalized for life.</h1>
-        <p class="lead">Comprehensive primary care, proactive health screenings, and dedicated chronic condition management in Batavia, OH.</p>
-        <a href="tel:+15137320663" class="button">Call (513) 732-0663</a>
-        <a href="#contact" class="button outline">View location</a>
-      </div>
-      <aside>
-        <p>Phone (513) 732-0663<br>Fax (513) 732-1232</p>
-        <p>Monday to Friday, 8:00 AM to 5:00 PM<br>Saturday and Sunday closed</p>
-        <p>2055 Hospital Dr, Suite 300<br>Batavia, OH 45103</p>
-        <button type="button" class="button outline" id="copy">Copy address for directions</button>
-      </aside>
-    </div>
+// Copy address, with a message at the top of the screen
+const address = "2055 Hospital Dr, Suite 300, Batavia, OH 45103";
+const toast = document.getElementById("toast");
+let timer;
 
-    <section id="about" class="tint">
-      <div class="wrap split">
-        <h2>Why choose internal medicine?</h2>
-        <div>
-        <div class="row"><h3>Specialized adult primary care</h3><p>Unlike general family care, internal medicine focuses entirely on adult biology, complex diagnoses, and lifelong wellness strategies.</p></div>
-        <div class="row"><h3>Chronic illness oversight</h3><p>We build tailored care programs for hypertension, diabetes, cholesterol, arthritis, and cardiovascular health maintenance.</p></div>
-        <div class="row"><h3>Proactive health screenings</h3><p>Preventative health is at our core. We coordinate routine lab work, physicals, and age-specific risk assessments.</p></div>
-        </div>
-      </div>
-    </section>
+function showToast(message) {
+  clearTimeout(timer);
+  toast.textContent = message;
+  toast.classList.add("show");
+  timer = setTimeout(() => toast.classList.remove("show"), 4000);
+}
 
-    <section id="physicians">
-      <div class="wrap split">
-        <h2>Our physicians</h2>
-        <div>
-        <details><summary>Anil Kakumanu, M.D.</summary><p>Internal Medicine Specialist. Specializes in primary adult health, complex diagnostic evaluations, and long-term chronic condition management.</p></details>
-        <details><summary>Chandrasekar Vaidyanathan, M.D.</summary><p>Internal Medicine Specialist. Dedicated to preventative care assessments, cardiovascular monitoring, and personalized wellness plans.</p></details>
-        <details><summary>Parameswaran Hariharan, M.D.</summary><p>Internal Medicine Specialist. Focuses on comprehensive health maintenance, metabolic disease management, and adult healthcare oversight.</p></details>
-        </div>
-      </div>
-    </section>
+// Backup for browsers that block the newer clipboard method
+function oldCopy(text) {
+  const box = document.createElement("textarea");
+  box.value = text;
+  document.body.appendChild(box);
+  box.select();
+  const worked = document.execCommand("copy");
+  box.remove();
+  return worked;
+}
 
-    <section id="specialties" class="dark">
-      <div class="wrap split">
-        <h2>Medical services</h2>
-        <div>
-          <div class="tabs">
-            <button type="button" aria-pressed="true" data-panel="preventative">Preventative health</button>
-            <button type="button" aria-pressed="false" data-panel="chronic">Chronic care</button>
-            <button type="button" aria-pressed="false" data-panel="labs">Diagnostics and labs</button>
-          </div>
-          <div class="panel" id="preventative"><h3>Preventative health</h3><p>Annual physical examinations, blood pressure monitoring, cholesterol evaluations, immunizations, and cancer risk screening recommendations tailored to your health profile.</p></div>
-          <!-- TEMPORARY wording: replace with the real Chronic Care text -->
-          <div class="panel" id="chronic" hidden><h3>Chronic care</h3><p>Tailored care programs for hypertension, diabetes, cholesterol, arthritis, and cardiovascular health maintenance.</p></div>
-          <!-- TEMPORARY wording: replace with the real Diagnostics & Labs text -->
-          <div class="panel" id="labs" hidden><h3>Diagnostics and labs</h3><p>Coordination of routine lab work, physicals, and age-specific risk assessments.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="tint">
-      <div class="wrap split">
-        <h2>Location and practice info</h2>
-        <div>
-        <div class="row"><h3>Office</h3><p>2055 Hospital Dr, Suite 300, Batavia, OH 45103. Adjacent to Clermont Mercy Hospital.</p></div>
-        <div class="row"><h3>Phone and fax</h3><p>Phone <a href="tel:+15137320663">(513) 732-0663</a><br>Fax (513) 732-1232</p></div>
-        <div class="row"><h3>Hours</h3><p>Monday to Friday, 8:00 AM to 5:00 PM<br>Saturday and Sunday closed</p></div>
-          <a class="button" href="https://www.google.com/maps/search/?api=1&query=2055+Hospital+Dr+Suite+300+Batavia+OH+45103">Get directions</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap bar">
-      <span>© 2026 Clermont Internists Associates Inc. All rights reserved.</span>
-      <span>2055 Hospital Dr, Suite 300, Batavia, OH 45103 | (513) 732-0663</span>
-    </div>
-  </footer>
-  <script src="script.js"></script>
-</body>
-</html>
+document.getElementById("copy").addEventListener("click", async () => {
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(address);
+    copied = true;
+  } catch {
+    copied = oldCopy(address);
+  }
+  showToast(copied ? "Copied to clipboard" : "Couldn't copy. Please select the address by hand.");
+});
