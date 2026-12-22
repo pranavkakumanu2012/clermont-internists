@@ -18,7 +18,7 @@ function showToast(message) {
   clearTimeout(timer);
   toast.textContent = message;
   toast.classList.add("show");
-  timer = setTimeout(() => toast.classList.remove("show"), 4000);
+  timer = setTimeout(() => toast.classList.remove("show"), 3500);
 }
 
 // backup for browsers that block the newer clipboard method also for mobile
